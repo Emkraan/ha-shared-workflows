@@ -47,6 +47,11 @@ on:
         required: false
         type: string
         default: integration
+      hacs-ignore:
+        description: "Optional hacs/action checks to skip, only for a documented, temporary reason (for example a license fix that HACS can only see on the default branch)"
+        required: false
+        type: string
+        default: ""
 
 jobs:
   hassfest:
@@ -64,6 +69,7 @@ jobs:
       - uses: hacs/action@main
         with:
           category: ${{ inputs.hacs-category }}
+          ignore: ${{ inputs.hacs-ignore }}
 
   alert:
     name: scheduled-failure alert
