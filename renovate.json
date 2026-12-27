@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>Emkraan/.github"]
+  "extends": ["github>Emkraan/.github"],
+  "packageRules": [
+    {
+      "description": "HACS has made no release of this action since 2022 and tells users to follow its main branch, so there is no version to update to. The pinned action only starts the image ghcr.io/hacs/action:main, so the newest HACS checks run without a new pin.",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["hacs/action"],
+      "enabled": false
+    }
+  ]
 }
