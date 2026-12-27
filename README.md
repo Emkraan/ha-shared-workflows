@@ -15,7 +15,7 @@ Runs on every push, pull request, and weekly schedule (Sunday midnight UTC).
 | Job | Tool | Purpose |
 |---|---|---|
 | `hassfest` | `home-assistant/actions/hassfest@master` | Validates integration manifest, config flow, strings, and type annotations against the HA core standard |
-| `hacs` | `hacs/action@main` | Validates HACS metadata, repository structure, and release format |
+| `hacs` | `hacs/action` | Validates HACS metadata, repository structure, and release format |
 
 **Usage** - add to `.github/workflows/validate.yml` in each integration repo:
 
@@ -31,7 +31,7 @@ on:
 
 jobs:
   validate:
-    uses: Emkraan/ha-shared-workflows/.github/workflows/validate-integration.yml@main
+    uses: Emkraan/ha-shared-workflows/.github/workflows/validate-integration.yml@<sha> # vX.Y.Z
     with:
       hacs-category: integration
 ```
